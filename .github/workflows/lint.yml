@@ -1,0 +1,17 @@
+name: Lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  whitespace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check trailing whitespace
+        run: |
+          if grep -RIn --exclude-dir=.git --exclude='*.png' --exclude='*.jpg' '[[:blank:]]$' .; then
+            echo "Trailing whitespace found"
+            exit 1
+          fi
